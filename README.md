@@ -6,7 +6,7 @@ IC-705 内蔵 WLAN から WebTRX 管理接続先へ到達できるかを調べ�
 
 - ICAP SDK v1rc / ABI 3、commit `a955722109900952f11ebec508f15b1052498057` に固定。
 - 日本版 IC-705、SQ6EMM `20261204v17 TEST`（Icom 1.41）を調査上の候補とする。日本版での当該リリースの実機検証は上流でも未確認。導入推奨を意味しない。
-- ホスト側通信ロジックの16ケース試験は合格。ARM GNUビルド、APPパック、ICAPアダプター実コンパイル、実機起動、実サーバー接続は未実施。書き込み可能なAPPは未生成。
+- ホスト試験16件、ARM GNUビルド、APPパック、独立形式検査13件、未解決シンボル検査は合格。実機起動と実サーバー接続は未実施。実機未検証APPは [Actions build #4](https://github.com/T-labDevelopment/IC-705_WebTRX_CFW/actions/runs/49955794907) の成果物。実機試験は [手順書](docs/HARDWARE_TEST.md) に従う。
 - SDKのTLSは証明書を検証しない。実認証情報・トークン・個人情報は送らない。HTTP応答は到達性の参考であって真正性や登録成功の証明ではない。
 
 ## 構成
@@ -14,24 +14,24 @@ IC-705 内蔵 WLAN から WebTRX 管理接続先へ到達できるかを調べ�
 - `src/main.c`: ICAP APIアダプター、メモリ診断、WLAN状態、SDログ。
 - `src/probe.c`, `src/probe.h`: 接続・HTTPステータス解析（依存注入、ホスト検証可能）。
 - `tests/test_probe.c`, `test.sh`: ホスト試験。
-- `build.sh`: 上流SDKコミットと指定コンパイラ版を照合し、ARM向けELF/APPを生成するための未実行スクリプト。
+- `build.sh`: 上流SDKコミットと指定コンパイラ版を照合し、ARM向けELF/APPを生成するスクリプト。
 - `docs/VALIDATION.md`: 試験内容と判定基準。
 
 ## ホスト試験
 
 Linux/WSLで `./test.sh`。実施環境は GCC 14.2.0、UBSan、有効な警告をエラー扱い。
 
-## ARMビルド（未検証）
+## ARMビルド（CI検証済み）
 
-Linux/WSLに Git、Python 3、Arm GNU Toolchain の安定版を導入する。実機用コンパイラは未選定・未検証のため、使用する正確な版を別途固定する。`ARM_GCC_VERSION` は `arm-none-eabi-gcc -dumpfullversion -dumpversion` の出力と一致させる。
+Linux/WSLに Git、Python 3、Arm GNU Toolchain の安定版を導入する。CIで使用した版は Debian 13 の gcc-arm-none-eabi 15:14.2.rel1-1 (GCC 14.2.1)。`ARM_GCC_VERSION` は `arm-none-eabi-gcc -dumpfullversion -dumpversion` の出力と一致させる。
 
 ```sh
 export ARM_GCC=arm-none-eabi-gcc
-export ARM_GCC_VERSION='承認した正確な版番号'
+export ARM_GCC_VERSION=14.2.1
 ./build.sh
 ```
 
-ネットアクセス可能な環境で初回に上流SDKを取得する。別途取得した同じコミットを利用する場合は `ICAP_SDK_DIR` にパスを指定する。ビルド成功後に `build/WTRXPROB.APP` が作られる想定。実機検証前にバイナリ構造、CRC、スタック、セグメントサイズを確認すること。
+ネットアクセス可能な環境で初回に上流SDKを取得する。別途取得した同じコミットを利用する場合は `ICAP_SDK_DIR` にパスを指定する。ビルド成功後に `build/WTRXPROB.APP` が作られる。CIではバイナリ構造、CRC、スタック宣言値、セグメントサイズを検査済み。
 
 ## 実機試験の条件
 
