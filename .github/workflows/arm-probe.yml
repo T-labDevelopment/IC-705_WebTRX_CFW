@@ -21,6 +21,11 @@ jobs:
           ./test.sh
           gcc -std=c11 -Wall -Wextra -Werror -pedantic -fsanitize=undefined -Inative native/p2p_session.c tests/test_p2p_session.c -o build/test_p2p_session
           ./build/test_p2p_session
+          gcc -std=c11 -Wall -Wextra -Werror -pedantic -fsanitize=undefined -Inative native/recovery_gate.c tests/test_recovery_gate.c -o build/test_recovery_gate
+          ./build/test_recovery_gate
+          arm-none-eabi-gcc -std=c11 -mcpu=cortex-a9 -marm -mfpu=neon-vfpv3 -mfloat-abi=hard -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -c native/recovery_gate.c -o build/recovery_gate.o
+          arm-none-eabi-nm -u build/recovery_gate.o > build/recovery_undefined.txt
+          test ! -s build/recovery_undefined.txt
           arm-none-eabi-gcc -std=c11 -mcpu=cortex-a9 -marm -mfpu=neon-vfpv3 -mfloat-abi=hard -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -c native/p2p_session.c -o build/p2p_session.o
           arm-none-eabi-size build/p2p_session.o
           arm-none-eabi-nm -u build/p2p_session.o > build/p2p_undefined.txt

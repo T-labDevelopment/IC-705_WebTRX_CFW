@@ -43,3 +43,6 @@ CFWの一時停止・SD取り外し・純正DAT復元を区別する。バック
 参照: https://github.com/Curium-3391/ic705-backup-firmware/blob/3c4e64e5f47f76b7ee796b3c76eb756376ef8a07/docs_technical/HARDWARE_VERIFICATION_STATUS.md
 https://github.com/Curium-3391/ic705-backup-firmware/blob/3c4e64e5f47f76b7ee796b3c76eb756376ef8a07/docs_technical/TROUBLESHOOTING_AND_RECOVERY.md
 https://www.icom.co.jp/support/drivers/8603/
+
+## 緊急復旧追加要件
+純正状態で可能なUSB/microSDバックアップをCFW導入前に行う。起動時の物理キーによる追加機能停止・純正DAT復元経路を設計し、通常UI/WebTRXへの依存を排除する。純正リセット操作を維持し、物理改造・boot改変は禁止。詳細は [EMERGENCY_RECOVERY.md](EMERGENCY_RECOVERY.md)。実機導入保留を継続。
