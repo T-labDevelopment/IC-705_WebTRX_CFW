@@ -19,6 +19,7 @@ jobs:
       - name: Host tests and independent validator tests
         run: |
           ./test.sh
+          python3 -m unittest discover -s tests -p test_authority.py -v
           python3 tools/verify_app.py --self-test
       - name: ARM build and verify
         run: |
