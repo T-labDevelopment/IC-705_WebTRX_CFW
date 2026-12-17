@@ -1,0 +1,45 @@
+name: ICAP ARM probe build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    container: debian:13
+    timeout-minutes: 15
+    steps:
+      - name: Install pinned compiler
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates git python3 gcc libc6-dev gcc-arm-none-eabi=14.2.rel1-1 binutils-arm-none-eabi
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Host tests and independent validator tests
+        run: |
+          ./test.sh
+          python3 tools/verify_app.py --self-test
+      - name: ARM build and verify
+        run: |
+          export ARM_GCC=arm-none-eabi-gcc
+          export ARM_GCC_VERSION="$($ARM_GCC -dumpfullversion -dumpversion)"
+          case "$ARM_GCC_VERSION" in 14.2.*|14.2) ;; *) exit 1 ;; esac
+          ./build.sh
+          mkdir -p artifacts
+          python3 tools/verify_app.py build/WTRXPROB.APP > artifacts/APP_VALIDATION.json
+          arm-none-eabi-readelf -h -A -S -r build/WTRXPROB.elf > artifacts/ELF_REPORT.txt
+          arm-none-eabi-size build/WTRXPROB.elf >> artifacts/ELF_REPORT.txt
+          arm-none-eabi-nm -u build/WTRXPROB.elf > artifacts/UNDEFINED.txt
+          test ! -s artifacts/UNDEFINED.txt
+          cp build/WTRXPROB.APP artifacts/
+          cp build/WTRXPROB.elf artifacts/
+          { git rev-parse HEAD; git -C vendor/icap-sdk rev-parse HEAD; arm-none-eabi-gcc --version; dpkg-query -W gcc-arm-none-eabi binutils-arm-none-eabi; python3 --version; } > artifacts/BUILD_INFO.txt
+          cd artifacts
+          sha256sum WTRXPROB.APP WTRXPROB.elf > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: WTRXPROB-unverified-hardware
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 30
