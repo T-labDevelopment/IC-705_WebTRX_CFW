@@ -34,9 +34,10 @@ jobs:
           test ! -s artifacts/UNDEFINED.txt
           cp build/WTRXPROB.APP artifacts/
           cp build/WTRXPROB.elf artifacts/
-          { git rev-parse HEAD; git -C vendor/icap-sdk rev-parse HEAD; arm-none-eabi-gcc --version; dpkg-query -W gcc-arm-none-eabi binutils-arm-none-eabi; python3 --version; } > artifacts/BUILD_INFO.txt
+          { git -c safe.directory="$PWD" rev-parse HEAD; git -C vendor/icap-sdk rev-parse HEAD; arm-none-eabi-gcc --version; dpkg-query -W gcc-arm-none-eabi binutils-arm-none-eabi; python3 --version; } > artifacts/BUILD_INFO.txt
           cd artifacts
           sha256sum WTRXPROB.APP WTRXPROB.elf > SHA256SUMS
+          cat APP_VALIDATION.json BUILD_INFO.txt SHA256SUMS
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: WTRXPROB-unverified-hardware
