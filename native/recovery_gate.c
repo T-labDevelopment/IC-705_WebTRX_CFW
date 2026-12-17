@@ -7,7 +7,12 @@ recovery_boot recovery_boot_decide(const recovery_boot_facts *f)
     if (f->stock_reset_key_held ||
         (f->safe_key_held && f->recovery_key_held))
         return RECOVERY_STOCK_ONLY;
-    if (f->recovery_key_held) return RECOVERY_PREFLIGHT;
+    if (f->recovery_key_held) {
+        if (!f->recovery_mapping_disjoint || !f->recovery_exact_chord ||
+            !f->recovery_hold_qualified)
+            return RECOVERY_STOCK_ONLY;
+        return RECOVERY_PREFLIGHT;
+    }
     if (f->safe_key_held || !f->cfw_resources_ok)
         return RECOVERY_STOCK_ONLY;
     return RECOVERY_NORMAL;

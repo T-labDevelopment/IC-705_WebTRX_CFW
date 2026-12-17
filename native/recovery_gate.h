@@ -21,6 +21,9 @@ typedef struct {
     bool recovery_key_held;
     bool stock_reset_key_held;
     bool cfw_resources_ok;
+    bool recovery_mapping_disjoint; /* independently verified against all stock boot gestures */
+    bool recovery_exact_chord; /* only intended keys; no extras or PTT */
+    bool recovery_hold_qualified; /* continuous debounced hold, not just a sample */
 } recovery_boot_facts;
 typedef struct {
     bool explicit_local_request;

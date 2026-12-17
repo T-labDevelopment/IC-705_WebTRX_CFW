@@ -3,13 +3,21 @@
 #include <stdio.h>
 int main(void)
 {
-    recovery_boot_facts b = {true,true,false,false,false,true};
+    recovery_boot_facts b = {true,true,false,false,false,true,true,true,true};
     assert(recovery_boot_decide(&b)==RECOVERY_NORMAL);
     b.safe_key_held=true;
     assert(recovery_boot_decide(&b)==RECOVERY_STOCK_ONLY);
     b.recovery_key_held=true;
     assert(recovery_boot_decide(&b)==RECOVERY_STOCK_ONLY);
     b.safe_key_held=false;
+    assert(recovery_boot_decide(&b)==RECOVERY_PREFLIGHT);
+    b.recovery_mapping_disjoint=false;
+    assert(recovery_boot_decide(&b)==RECOVERY_STOCK_ONLY);
+    b.recovery_mapping_disjoint=true;b.recovery_exact_chord=false;
+    assert(recovery_boot_decide(&b)==RECOVERY_STOCK_ONLY);
+    b.recovery_exact_chord=true;b.recovery_hold_qualified=false;
+    assert(recovery_boot_decide(&b)==RECOVERY_STOCK_ONLY);
+    b.recovery_hold_qualified=true;
     assert(recovery_boot_decide(&b)==RECOVERY_PREFLIGHT);
     b.stock_reset_key_held=true;
     assert(recovery_boot_decide(&b)==RECOVERY_STOCK_ONLY);
@@ -34,6 +42,6 @@ int main(void)
         assert(recovery_check(RECOVERY_PREFLIGHT,&f)==RECOVERY_HOLD);
         *conditions[i]=true;
     }
-    puts("PASS: 24 recovery policy assertions");
+    puts("PASS: 28 recovery policy assertions");
     return 0;
 }
