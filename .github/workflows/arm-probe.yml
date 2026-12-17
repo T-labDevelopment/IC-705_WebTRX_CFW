@@ -19,6 +19,12 @@ jobs:
       - name: Host tests and independent validator tests
         run: |
           ./test.sh
+          gcc -std=c11 -Wall -Wextra -Werror -pedantic -fsanitize=undefined -Inative native/p2p_session.c tests/test_p2p_session.c -o build/test_p2p_session
+          ./build/test_p2p_session
+          arm-none-eabi-gcc -std=c11 -mcpu=cortex-a9 -marm -mfpu=neon-vfpv3 -mfloat-abi=hard -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -c native/p2p_session.c -o build/p2p_session.o
+          arm-none-eabi-size build/p2p_session.o
+          arm-none-eabi-nm -u build/p2p_session.o > build/p2p_undefined.txt
+          test ! -s build/p2p_undefined.txt
           python3 -m unittest discover -s tests -p test_authority.py -v
           python3 tools/verify_app.py --self-test
       - name: ARM build and verify
