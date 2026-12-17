@@ -14,7 +14,7 @@ jobs:
       - name: Install pinned compiler
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends ca-certificates git python3 gcc libc6-dev gcc-arm-none-eabi=14.2.rel1-1 binutils-arm-none-eabi
+          apt-get install -y --no-install-recommends ca-certificates git python3 gcc libc6-dev gcc-arm-none-eabi=15:14.2.rel1-1 binutils-arm-none-eabi
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Host tests and independent validator tests
         run: |
