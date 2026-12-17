@@ -26,6 +26,7 @@ jobs:
           arm-none-eabi-nm -u build/p2p_session.o > build/p2p_undefined.txt
           test ! -s build/p2p_undefined.txt
           python3 -m unittest discover -s tests -p test_authority.py -v
+          python3 -m unittest discover -s tests -p test_audit_patch.py -v
           python3 tools/verify_app.py --self-test
       - name: ARM build and verify
         run: |
