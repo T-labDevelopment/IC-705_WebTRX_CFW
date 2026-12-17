@@ -43,7 +43,7 @@ def selftest():
     raw = HEADER.pack(0x50414349,3,64,1,0,8,8,0,1,4096,
                       zlib.crc32(body),b"WTRXPROB".ljust(16,b"\0"),0,0)+body
     require(verify(raw)["image_bytes"] == 8, "valid fixture rejected")
-    for index in (0,4,8,16,20,32,36,40,56,60,64):
+    for index in (0,4,8,16,23,32,36,40,56,60,64):
         bad = bytearray(raw)
         bad[index] ^= 1
         try:
