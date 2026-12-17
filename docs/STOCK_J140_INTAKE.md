@@ -27,3 +27,6 @@ https://github.com/sq6emm/icom-custom-firmware/tree/1c954fca97da861c015561cf878a
 公式: https://www.icom.co.jp/support/drivers/8603/ / https://www.icom.co.jp/support/drivers/9157/
 復旧参考: https://github.com/Curium-3391/ic705-backup-firmware/tree/3c4e64e5f47f76b7ee796b3c76eb756376ef8a07
 原状回復ゲートは未通過。物理改造禁止、純正boot維持、実機導入保留を継続。公式利用条件を尊重し、純正ファイル・抽出コード・改変DATは公開Gitに含めない。
+
+## 後続決定
+ユーザーは純正J140 DATの再適用による原状回復を許容。J140を先行解析・復帰検証基準とする。詳細は RECOVERY_POLICY.md Rev.2。最終リリース対象の確定および実機導入は未実施。
