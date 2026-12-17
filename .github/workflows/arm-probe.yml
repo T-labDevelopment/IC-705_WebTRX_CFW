@@ -23,6 +23,11 @@ jobs:
           ./build/test_p2p_session
           gcc -std=c11 -Wall -Wextra -Werror -pedantic -fsanitize=undefined -Inative native/recovery_gate.c tests/test_recovery_gate.c -o build/test_recovery_gate
           ./build/test_recovery_gate
+          gcc -std=c11 -Wall -Wextra -Werror -pedantic -fsanitize=undefined -Inative native/recovery_keys.c tests/test_recovery_keys.c -o build/test_recovery_keys
+          ./build/test_recovery_keys
+          arm-none-eabi-gcc -std=c11 -mcpu=cortex-a9 -marm -mfpu=neon-vfpv3 -mfloat-abi=hard -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -c native/recovery_keys.c -o build/recovery_keys.o
+          arm-none-eabi-nm -u build/recovery_keys.o > build/recovery_keys_undefined.txt
+          test ! -s build/recovery_keys_undefined.txt
           arm-none-eabi-gcc -std=c11 -mcpu=cortex-a9 -marm -mfpu=neon-vfpv3 -mfloat-abi=hard -Os -ffreestanding -fno-builtin -Wall -Wextra -Werror -c native/recovery_gate.c -o build/recovery_gate.o
           arm-none-eabi-nm -u build/recovery_gate.o > build/recovery_undefined.txt
           test ! -s build/recovery_undefined.txt
