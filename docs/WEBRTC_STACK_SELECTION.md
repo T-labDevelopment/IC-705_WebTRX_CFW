@@ -38,3 +38,6 @@ Gate D: real service P2P receive/state, then authority and TX subject to stock p
 If no safe UDP/secure TLS boundary is available, stop at feasibility findings rather than claim standalone WebRTC works.
 
 Changes this revision: design document only; no dependency imports, CFW image, hardware tests, or existing ESP32/Android repository changes.
+
+## Recovery gate (superseding constraint)
+No physical modifications or direct hardware programming. Preserve stock bootloader and official update path. Gate A hardware work is on hold until the non-disassembly restoration gate in [RECOVERY_POLICY.md](RECOVERY_POLICY.md) passes. Host/ARM builds and offline analysis may continue. Do not substitute hardware upgrades for insufficient resources.
