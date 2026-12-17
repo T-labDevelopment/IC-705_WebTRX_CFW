@@ -38,3 +38,7 @@ native/authority.py は純粋な状態モデルで、無線機を操作しない
 
 検証: python3 -m unittest discover -s tests -p test_authority.py -v
 既存診断APPとビルドは変更しない。
+
+## 純正資料からの追加制約
+
+[純正資料照合](STOCK_REFERENCE.md) を参照。純正ロックはSET等の画面中に成立しないため、ロック確認まで遠隔許可を行わない。純正LAN AF/変調入力経路を優先調査する。内部関数・実機動作は未確認。
