@@ -68,7 +68,7 @@ class Authority:
             self.mode = Mode.FAULT
             return False
         self.overlay = False
-        self.mode = self.target
+        self.mode = Mode.WAIT if self.target == Mode.OFFLINE and self.connected else self.target
         return True
 
     def local_relock(self):
@@ -108,10 +108,10 @@ class Authority:
         # the actual operation and use its own stock interlocks.
         if (self.mode != Mode.REMOTE or not self.connected or not self.overlay
                 or not self.session or session != self.session or epoch != self.epoch
-                or seq < 0 or seq <= self.last_seq or not stock_permits):
+                or seq < 0 or seq <= self.last_seq):
             return False
         self.last_seq = seq
-        return True
+        return bool(stock_permits)
 
     @property
     def monitor(self):

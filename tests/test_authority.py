@@ -60,6 +60,8 @@ class TestAuthority(unittest.TestCase):
     def test_stock_interlock(self):
         a=self.ready()
         self.assertFalse(a.command_allowed("s1",a.epoch,0,False))
+        self.assertFalse(a.command_allowed("s1",a.epoch,0,True))
+        self.assertTrue(a.command_allowed("s1",a.epoch,1,True))
 
     def test_release_failure_latches_fault(self):
         a=self.ready(); a.local_unlock()
@@ -79,9 +81,9 @@ class TestAuthority(unittest.TestCase):
         a.link_up()
         self.assertFalse(a.operator_join("s2"))
         self.assertTrue(a.released(a.epoch,True,True))
-        self.assertEqual(a.mode,Mode.OFFLINE)
-        a.link_up()
         self.assertEqual(a.mode,Mode.WAIT)
+        self.assertIsNone(a.session)
+        self.assertFalse(a.monitor)
         self.assertFalse(a.overlay)
 
     def test_leave_and_wrong_operator(self):
